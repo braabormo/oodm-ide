@@ -1,24 +1,131 @@
 {
   "name": "oodm-vscode",
   "displayName": "OODM - Code Quality & OO Design Metrics",
-  "description": "Real-time 16 OO Design & Code Quality metrics, CodeLens, and interactive dashboard across 15 languages.",
+  "description": "Real-time 16 OO Design & Code Quality metrics, Hover explanations, Quick Fixes, Refactoring Guide, Sidebar Hotspots, and interactive dashboard across 15 languages.",
   "version": "0.1.0",
   "publisher": "braabormo",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Linters", "Visualization", "Other"],
+  "categories": [
+    "Linters",
+    "Visualization",
+    "Other"
+  ],
   "activationEvents": [
     "onStartupFinished"
   ],
   "main": "./src/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "oodm",
+          "title": "OODM Code Quality",
+          "icon": "assets/oodm-sidebar.svg"
+        }
+      ]
+    },
+    "views": {
+      "oodm": [
+        {
+          "id": "oodmMetricsView",
+          "name": "Project Metrics"
+        },
+        {
+          "id": "oodmHotspotsView",
+          "name": "Refactoring Hotspots"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "oodm.openDashboard",
-        "title": "OODM: Open Interactive Quality Dashboard"
+        "title": "OODM: Open Interactive Quality Dashboard",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "oodm.switchLanguage",
+        "title": "OODM: Switch Language (English / العربية)",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "oodm.refreshSidebar",
+        "title": "OODM: Refresh Metrics",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "oodm.showGuidance",
+        "title": "OODM: Show Refactoring Guide",
+        "icon": "$(book)"
+      },
+      {
+        "command": "oodm.jumpToLocation",
+        "title": "OODM: Jump to Location"
       }
-    ]
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "oodm.openDashboard",
+          "when": "view == oodmMetricsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "oodm.switchLanguage",
+          "when": "view == oodmMetricsView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "oodm.refreshSidebar",
+          "when": "view == oodmMetricsView || view == oodmHotspotsView",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "oodm.showGuidance",
+          "when": "view == oodmHotspotsView && viewItem == oodmHotspot",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OODM Code Quality",
+      "properties": {
+        "oodm.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline OODM metrics (CBO, LCOM, Methods, CC) as CodeLens above classes and complex functions."
+        },
+        "oodm.maxCyclomaticComplexity": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "description": "Maximum allowed Cyclomatic Complexity (CC) before flagging a function with a warning."
+        },
+        "oodm.checkDocstrings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include missing documentation/docstrings in style checks and dashboard reports."
+        },
+        "oodm.reportLanguage": {
+          "type": "string",
+          "enum": [
+            "en",
+            "ar"
+          ],
+          "default": "en",
+          "description": "Language for Hover explanations, Refactoring Guide, Diagnostics, Sidebar, and Status Bar (en = English, ar = Arabic)."
+        },
+        "oodm.debounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 50,
+          "description": "Delay in milliseconds after typing before re-analyzing the active file."
+        }
+      }
+    }
   },
   "dependencies": {
     "oodm-cli": "file:../../../oodm-cli",
