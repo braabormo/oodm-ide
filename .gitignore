@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# VS Code Extension builds & test artifacts
+*.vsix
+dist/
+out/
+.vscode-test/
+
+# Keep shared VS Code debug config, ignore personal settings
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains / Gradle (Phase 2)
+.idea/
+*.iml
+.gradle/
+.intellijPlatform/
+packages/jetbrains/build/
+
+# Generated OODM reports
+oodm-report.html
+*.report.html
+report.json
+report.csv
+baseline.json
+QUALITY.md
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & caches
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.npm/
+.cache/
+*.log
+*.tgz
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo

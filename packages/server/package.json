@@ -1,0 +1,15 @@
+{
+  "name": "oodm-language-server",
+  "version": "0.1.0",
+  "description": "Language Server (LSP) for OODM static analysis across VS Code & JetBrains",
+  "main": "src/server.js",
+  "bin": {
+    "oodm-language-server": "src/server.js"
+  },
+  "dependencies": {
+    "oodm-cli": "file:../../../oodm-cli",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12",
+    "vscode-uri": "^3.0.8"
+  }
+}

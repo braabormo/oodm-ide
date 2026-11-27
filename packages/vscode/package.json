@@ -1,0 +1,28 @@
+{
+  "name": "oodm-vscode",
+  "displayName": "OODM - Code Quality & OO Design Metrics",
+  "description": "Real-time 16 OO Design & Code Quality metrics, CodeLens, and interactive dashboard across 15 languages.",
+  "version": "0.1.0",
+  "publisher": "braabormo",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Linters", "Visualization", "Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "oodm.openDashboard",
+        "title": "OODM: Open Interactive Quality Dashboard"
+      }
+    ]
+  },
+  "dependencies": {
+    "oodm-cli": "file:../../../oodm-cli",
+    "oodm-language-server": "0.1.0",
+    "vscode-languageclient": "^9.0.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "oodm-ide",
+  "private": true,
+  "workspaces": [
+    "packages/server",
+    "packages/vscode"
+  ],
+  "scripts": {
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
